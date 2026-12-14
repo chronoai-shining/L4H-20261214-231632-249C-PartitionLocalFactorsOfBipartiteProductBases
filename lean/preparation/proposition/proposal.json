@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of positive integers $d_1,d_2$",
+      "id": "positive-dimensions",
+      "lean_fragment": "∀ (d₁ d₂ : ℕ), 0 < d₁ → 0 < d₂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $(a_v\\otimes b_v)_{v=1}^{d_1d_2}$ be an orthonormal product basis of $\\mathbb{C}^{d_1}\\otimes\\mathbb{C}^{d_2}$.",
+      "id": "indexed-product-family",
+      "lean_fragment": "let Index := Fin d₁ × Fin d₂\n    ∀ (a : Index → Fin d₁ → ℂ) (b : Index → Fin d₂ → ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The printed conjecture repeats the first factor dimension in the second factor's membership condition. The product space and the stated dimensions of the output bases give the second factor dimension used here.",
+      "id": "second-factor-dimension",
+      "lean_fragment": "(b : Index → Fin d₂ → ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The local vectors $a_v\\in\\mathbb{C}^{d_1}$ and $b_v\\in\\mathbb{C}^{d_2}$ have unit norm.",
+      "id": "local-unit-norms",
+      "lean_fragment": "(∀ u : Index, coordinateInner d₁ (a u) (a u) = 1) →\n      (∀ u : Index, coordinateInner d₂ (b u) (b u) = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tensor products satisfy $\\langle a_u,a_v\\rangle\\langle b_u,b_v\\rangle=\\delta_{uv}$ for all indices $u,v$.",
+      "id": "tensor-gram-identity",
+      "lean_fragment": "(∀ u v : Index,\n        coordinateInner d₁ (a u) (a v) * coordinateInner d₂ (b u) (b v) =\n          (if u = v then (1 : ℂ) else 0)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is a partition of the indices into $d_2$ groups such that the first factors $(a_v)$ in each group form an orthonormal basis of $\\mathbb{C}^{d_1}$.",
+      "id": "first-factor-partition",
+      "lean_fragment": "(∃ firstGrouping : (Fin d₂ × Fin d₁) ≃ Index,\n        ∀ (g : Fin d₂) (i j : Fin d₁),\n          coordinateInner d₁ (a (firstGrouping (g, i))) (a (firstGrouping (g, j))) =\n            (if i = j then (1 : ℂ) else 0)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is also a partition of the indices into $d_1$ groups such that the second factors $(b_v)$ in each group form an orthonormal basis of $\\mathbb{C}^{d_2}$.",
+      "id": "second-factor-partition",
+      "lean_fragment": "(∃ secondGrouping : (Fin d₁ × Fin d₂) ≃ Index,\n        ∀ (g : Fin d₁) (i j : Fin d₂),\n          coordinateInner d₂ (b (secondGrouping (g, i))) (b (secondGrouping (g, j))) =\n            (if i = j then (1 : ℂ) else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each partition uses every occurrence of its local list once, including repeated vectors at distinct indices.",
+      "id": "indexed-occurrences",
+      "lean_fragment": "(∃ firstGrouping : (Fin d₂ × Fin d₁) ≃ Index,\n        ∀ (g : Fin d₂) (i j : Fin d₁),\n          coordinateInner d₁ (a (firstGrouping (g, i))) (a (firstGrouping (g, j))) =\n            (if i = j then (1 : ℂ) else 0)) ∧\n      (∃ secondGrouping : (Fin d₁ × Fin d₂) ≃ Index,\n        ∀ (g : Fin d₁) (i j : Fin d₂),\n          coordinateInner d₂ (b (secondGrouping (g, i))) (b (secondGrouping (g, j))) =\n            (if i = j then (1 : ℂ) else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two partitions may be chosen independently.",
+      "id": "independent-partitions",
+      "lean_fragment": "(if i = j then (1 : ℂ) else 0)) ∧\n      (∃ secondGrouping : (Fin d₁ × Fin d₂) ≃ Index,",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5e131c412c512708a5d2205c96f03462a6019fc7",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement covers every pair of positive dimensions and every complete orthonormal product basis. It expresses each local partition as a bijection that uses every indexed occurrence and makes each group an orthonormal basis of its subsystem.",
+      "credit": "Daniel McNulty and Stefan Weigert posed Conjecture 6.1 in their review. Their 2012 paper classified product bases for a qubit and a qutrit.",
+      "motivation": "The review studies how orthogonality in a product basis constrains the local states. A positive answer would supply the local orthogonal set used by Lemma 6.1 in the bipartite cases covered by that lemma.",
+      "statement": "Prove or disprove the following conjecture. For every pair of positive integers $d_1,d_2$, let $(a_v\\otimes b_v)_{v=1}^{d_1d_2}$ be an orthonormal product basis of $\\mathbb{C}^{d_1}\\otimes\\mathbb{C}^{d_2}$. There is a partition of the indices into $d_2$ groups such that the first factors $(a_v)$ in each group form an orthonormal basis of $\\mathbb{C}^{d_1}$. There is also a partition of the indices into $d_1$ groups such that the second factors $(b_v)$ in each group form an orthonormal basis of $\\mathbb{C}^{d_2}$.",
+      "title": "Partitioning the local factors of bipartite orthonormal product bases"
+    },
+    "zh": {
+      "contribution": "Lean 陈述覆盖任意正维数对及任意完整正交归一乘积基。每个局部划分用一个双射表示，恰好使用每次带指标的出现，并要求每组构成相应子系统的正交归一基。",
+      "credit": "Daniel McNulty 和 Stefan Weigert 在综述中提出猜想六点一。他们在二〇一二年的论文中给出了量子比特与三能级系统的乘积基分类。",
+      "motivation": "综述研究乘积基的正交性对各子系统的局部态有何约束。若猜想成立，便能在引理六点一适用的双部情形中提供该引理所需的局部正交向量组。",
+      "statement": "证明或否证下述猜想。对任意正整数 $d_1,d_2$，设 $(a_v\\otimes b_v)_{v=1}^{d_1d_2}$ 是 $\\mathbb{C}^{d_1}\\otimes\\mathbb{C}^{d_2}$ 的一个正交归一乘积基。存在一种把指标划分成 $d_2$ 组的方式，使每组的第一因子 $(a_v)$ 构成 $\\mathbb{C}^{d_1}$ 的一组正交归一基。还存在一种把指标划分成 $d_1$ 组的方式，使每组的第二因子 $(b_v)$ 构成 $\\mathbb{C}^{d_2}$ 的一组正交归一基。",
+      "title": "双部正交归一乘积基的局部因子分组"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-231632-249C-PartitionLocalFactorsOfBipartiteProductBases",
+  "review_scope": {
+    "boundary_cases": "一维因子上的任意两个单位向量内积非零，因而另一因子全列正交归一，一维列按出现项组成单项组。2×3 检验因子维数和组数的区别，标准网格检验相同向量在多个标签处出现。",
+    "correspondence": {
+      "conclusion": "第一列出现项划为 d₂ 组，每组 d₁ 项构成第一空间的正交归一基。第二列出现项划为 d₁ 组，每组 d₂ 项构成第二空间的正交归一基。两个见证独立取值。",
+      "correspondence": "Target 第 4 至 13 行以共轭坐标和、单位自内积和张量 Gram 等式实现输入。第 14 至 21 行用两份从组号和组内槽位到原指标集的双射实现输出。满维的各组正交归一列张成相应空间。 https://github.com/lean4human/L4H-20261214-231632-249C-PartitionLocalFactorsOfBipartiteProductBases/blob/5e131c412c512708a5d2205c96f03462a6019fc7/README.md https://github.com/lean4human/L4H-20261214-231632-249C-PartitionLocalFactorsOfBipartiteProductBases/blob/5e131c412c512708a5d2205c96f03462a6019fc7/lean/targets/proposition/Target.lean",
+      "definitions": "第 42 页先定义第 r 个因子属于 ℂ^{dᵣ}。原句也把第二因子的归属写为 ℂ^{d₁}，而其第二项输出为 d₂ 维基。第 43 页给出双部的张量分解，第 56 页式 (7.20) 用 ℂ² ⊗ ℂ³ 举例。冻结 README 第 13 行记录此校读。 https://arxiv.org/pdf/2410.23997v2#page=42 https://arxiv.org/pdf/2410.23997v2#page=43 https://arxiv.org/pdf/2410.23997v2#page=56",
+      "hypotheses": "d₁、d₂ 为任意正整数。两列分别为对应复坐标空间的单位向量。共享指标集有 d₁d₂ 项，其张量 Gram 矩阵为单位阵，从而给出完整的正交归一乘积基。",
+      "reviewer": "site-review-OUoqCmPAmOXK3Lf8LtqPGfcm_RarZWZUVP57xCH_fZU",
+      "scope": "审查修订 1 的冻结命题和出处。该猜想针对任意单一乘积基。若猜想成立，它为 Lemma 6.1 适用的双部情形提供所需局部正交组。该引理也使用因子维数条件、d₁+1 组互无偏乘积基及共同无偏向量。§7.4 引用的 2012 年分类覆盖量子比特与三能级系统。 https://arxiv.org/pdf/2410.23997v2#page=42 https://arxiv.org/pdf/2410.23997v2#page=56 https://doi.org/10.1088/1751-8113/45/13/135307",
+      "source_statement": "Daniel McNulty 与 Stefan Weigert 在综述 arXiv:2410.23997v2 的 §6.7 第 42 页提出 Conjecture 6.1。任取一组双部正交归一乘积基，分别把两列局部向量分成对应子系统的正交归一基。印刷页与 PDF 页均为 42。 https://arxiv.org/pdf/2410.23997v2#page=42"
+    },
+    "dependencies": "Target 导入 Mathlib，使用自然数、复共轭与乘积、Fin、Finset.univ.sum 和 Equiv。语义对应使用纯张量内积公式、有限标签基数及满维正交归一列的张成性质。",
+    "domains": "所有正整数维数有序对。局部坐标为复数，原标签为 Fin d₁ × Fin d₂，两套输出分别以组号和组内槽位编址。",
+    "nonvacuity": "对任意正维有序对取标准基 e、f，令 a(p,q) = eₚ、b(p,q) = f_q。输入正交归一，第一套按 q 分组，第二套按 p 分组。",
+    "preparer": "site-publication-5e131c412c512708a5d2205c96f03462a6019fc7",
+    "reviewer": "site-review-OUoqCmPAmOXK3Lf8LtqPGfcm_RarZWZUVP57xCH_fZU",
+    "source_sha256": "9746245172a01ae7f08adbd8453c40b4c6803a757e360b1054d2d8705d560267",
+    "target_digest": "642cc95f2288c01b6e4bee26b452bc90fee9ab4a6532652ee81c9edf2a2e3c26"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel McNulty",
+      "Stefan Weigert"
+    ],
+    "locator": "Conjecture Six dot One in subsection Six dot Seven, page forty-two. The cited version is arXiv version two of the McNulty and Weigert review.",
+    "path": "README.md",
+    "prior_credit": "Daniel McNulty and Stefan Weigert state the general conjecture in the review. Their earlier work classifies the product bases in the qubit and qutrit case.",
+    "revision": "5e131c412c512708a5d2205c96f03462a6019fc7",
+    "sha256": "9746245172a01ae7f08adbd8453c40b4c6803a757e360b1054d2d8705d560267"
+  },
+  "source_digest": "9746245172a01ae7f08adbd8453c40b4c6803a757e360b1054d2d8705d560267",
+  "sources": {
+    "README.md": {
+      "sha256": "9746245172a01ae7f08adbd8453c40b4c6803a757e360b1054d2d8705d560267"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let coordinateInner := fun (n : ℕ) (x y : Fin n → ℂ) =>\n    Finset.univ.sum (fun k : Fin n => star (x k) * y k)\n  ∀ (d₁ d₂ : ℕ), 0 < d₁ → 0 < d₂ →\n    let Index := Fin d₁ × Fin d₂\n    ∀ (a : Index → Fin d₁ → ℂ) (b : Index → Fin d₂ → ℂ),\n      (∀ u : Index, coordinateInner d₁ (a u) (a u) = 1) →\n      (∀ u : Index, coordinateInner d₂ (b u) (b u) = 1) →\n      (∀ u v : Index,\n        coordinateInner d₁ (a u) (a v) * coordinateInner d₂ (b u) (b v) =\n          (if u = v then (1 : ℂ) else 0)) →\n      (∃ firstGrouping : (Fin d₂ × Fin d₁) ≃ Index,\n        ∀ (g : Fin d₂) (i j : Fin d₁),\n          coordinateInner d₁ (a (firstGrouping (g, i))) (a (firstGrouping (g, j))) =\n            (if i = j then (1 : ℂ) else 0)) ∧\n      (∃ secondGrouping : (Fin d₁ × Fin d₂) ≃ Index,\n        ∀ (g : Fin d₁) (i j : Fin d₂),\n          coordinateInner d₂ (b (secondGrouping (g, i))) (b (secondGrouping (g, j))) =\n            (if i = j then (1 : ℂ) else 0))\n",
+    "state": "preparing",
+    "target_digest": "642cc95f2288c01b6e4bee26b452bc90fee9ab4a6532652ee81c9edf2a2e3c26"
+  },
+  "target_id": "proposition"
+}

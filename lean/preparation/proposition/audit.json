@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "任一因子为一维时指标集仍非空。dᵢ = 0 时相应正性前提为假。",
+      "clause": "positive-dimensions",
+      "conclusion": "该前缀覆盖所有正维有序对，允许等维，也允许任一因子为一维。",
+      "definitions": "正整数维数对应满足 0 < dᵢ 的自然数，总维数是 d₁d₂。",
+      "dependencies": "自然数次序给出正性，Fin n 的基数为 n，有限类型的乘积基数是两边的乘积。",
+      "hypotheses": "原文设 d = d₁d₂，同页一般定义给出各子系统维数，猜想适用于任意双部正维数。",
+      "nonvacuity": "每对正维数均可把两边的标准基取张量积，得到满足输入条件的实例。",
+      "quantifiers": "分别对自然数 d₁、d₂ 作全称量化，两个正性条件成立后才进入向量族的量化。",
+      "scope_and_credit": "冻结 README 第 5 行和 Target 第 6 行对应 McNulty 和 Weigert 在 §6.7 定义的双部维数。 https://arxiv.org/pdf/2410.23997v2#page=42",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 2×3 时两列各有六项，任意置换六个标签仍给同一基的重标号。",
+      "clause": "indexed-product-family",
+      "conclusion": "逐项取张量给出 d₁d₂ 个乘积向量。反向分解原文基的每一项并重标号，即得到目标所量化的局部列表。",
+      "definitions": "I = Fin d₁ × Fin d₂ 有 d₁d₂ 个标签。它可用双射与原文从 0 起的编号或 README 从 1 起的编号互换。",
+      "dependencies": "使用有限集基数、等基数有限集之间的双射及纯张量的定义。",
+      "hypotheses": "后续单位条件和张量 Gram 条件施加于这些向量。标签的两分量用于编号，a 与 b 均可依赖整个标签。",
+      "nonvacuity": "令 a(p,q) = eₚ、b(p,q) = f_q，其中 e、f 为标准基，就得到规范张量积基。",
+      "quantifiers": "固定 d₁、d₂ 后，对共享指标集 I 上任意两列局部向量 a、b 量化。",
+      "scope_and_credit": "冻结 README 第 5 行和 Target 第 7 至 8 行对应原文的一组双部乘积基。第 56 页式 (7.20) 给出 2×3 的同一逐项表示。 https://arxiv.org/pdf/2410.23997v2#page=42 https://arxiv.org/pdf/2410.23997v2#page=56",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 d₁ = d₂，两种记法给同一空间。取 d₁ = 2、d₂ = 3 时，第二列为 ℂ³ 中的向量。",
+      "clause": "second-factor-dimension",
+      "conclusion": "按同页定义和结论的所属空间，将第二列的类型定为 ℂ^{d₂}。第 43 页的张量分解和第 56 页的 2×3 特例印证此读法。",
+      "definitions": "§6.7 的乘积基定义规定第 r 个因子属于 ℂ^{dᵣ}。令 r = 2 即得第二因子的空间 ℂ^{d₂}。",
+      "dependencies": "使用原文给出的局部因子类型以及输出必须张成各自子系统这一条件。",
+      "hypotheses": "原文取 d = d₁d₂ 并要求第二列分为 d₁ 组 d₂ 维基。印本在该列的归属公式中重复写了 ℂ^{d₁}。",
+      "nonvacuity": "在标准 2×3 例中，第二列含第三个坐标基向量，且按第一坐标分成两组三维基。",
+      "quantifiers": "对每个正维有序对及每个 u ∈ I，b(u) 有 d₂ 个复坐标。",
+      "scope_and_credit": "冻结 README 第 13 行披露维数校读，Target 第 8 行落实该类型。语境依据见综述 §6.7、§6.8 与式 (7.20)。 https://arxiv.org/pdf/2410.23997v2#page=42 https://arxiv.org/pdf/2410.23997v2#page=43 https://arxiv.org/pdf/2410.23997v2#page=56",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一维因子的唯一坐标可以有任意相位，但其模必须为一。零向量不满足单位条件。",
+      "clause": "local-unit-norms",
+      "conclusion": "将每个非零因子除以其范数，所得纯张量因两范数乘积为一而保持原值。非零缩放保留局部内积为零的关系，归一化同时保证局部 Gram 矩阵的单位对角。",
+      "definitions": "coordinateInner 对每一坐标取 conj(xₖ)yₖ 再求和。x = y 时得到实数平方范数在复数中的像。",
+      "dependencies": "使用第 4 至 5 行的 Finset.univ.sum、复共轭、欧氏范数及纯张量范数的乘法公式。",
+      "hypotheses": "原文称局部因子为 states。若先以任意非零向量分解单位纯张量，两因子范数的乘积为一。",
+      "nonvacuity": "标准坐标向量恰有一个坐标为一，其余为零，两边均满足自内积条件。",
+      "quantifiers": "对两个局部列表分别要求每个 u 的自内积为一。",
+      "scope_and_credit": "冻结 README 第 13 行和 Target 第 9 至 10 行把 McNulty 和 Weigert 在 §6.7 所用局部态的归一化显式写入假设。 https://arxiv.org/pdf/2410.23997v2#page=42",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "u = v 时为单位范数。u ≠ v 时复数乘积为零，因此至少一个局部内积为零，允许两侧同时为零。",
+      "clause": "tensor-gram-identity",
+      "conclusion": "Gram 矩阵为单位阵赋予正交归一性。对任意线性关系与每个张量向量取内积，可知每个系数为零。线性无关列因项数等于维数而张成全空间。反向由原文的正交归一基立得 Gram 等式。",
+      "definitions": "张量坐标 Tᵤ(p,q) = aᵤ(p)bᵤ(q)。将张量内积的双和按 p、q 分离，即得两个局部内积的乘积。Lean 的条件表达 δᵤᵥ。",
+      "dependencies": "使用纯张量的内积公式、复数无零因子和满维正交归一列的张成性质。",
+      "hypotheses": "输入列恰有 d₁d₂ 项，张量积空间的维数同为 d₁d₂。",
+      "nonvacuity": "标准乘积基标签 (p,q) 与 (p′,q′) 的局部内积乘积为 δₚₚ′δ_qq′，恰为两个标签相等的指示值。",
+      "quantifiers": "对每一对标签 u、v 施加等式，包括对角与非对角。",
+      "scope_and_credit": "冻结 README 第 5、13 行和 Target 第 11 至 13 行给出原文全局正交归一基条件的坐标表达。 https://arxiv.org/pdf/2410.23997v2#page=42",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d₂ = 1 时只有一组。一维的第二列单位因子彼此内积非零，故张量条件给出第一列的正交归一性。d₁ = 1 时各组为单项。",
+      "clause": "first-factor-partition",
+      "conclusion": "每组 d₁ 根正交归一向量张成 ℂ^{d₁}。反向，给定第一列划分，枚举 d₂ 个组及每组 d₁ 个标签，即得满足全部内积等式的 F。",
+      "definitions": "组 g 是 F 对 {g} × Fin d₁ 的像。双射性给出各有 d₁ 个标签、互不相交且合起来覆盖 I 的组。",
+      "dependencies": "有限双射保证分组和覆盖，满维正交归一性使每组成为基。",
+      "hypotheses": "组内条件读取第一列 a，单位对角与零非对角给出正交归一性。",
+      "nonvacuity": "标准乘积基中取 F(g,i) = (i,g)，固定 g 后第一列恰遍历标准基。",
+      "quantifiers": "对给定合格输入存在第一套分组 F。对每个 g ∈ Fin d₂ 及该组中所有 i,j ∈ Fin d₁ 检验 Gram 等式。",
+      "scope_and_credit": "冻结 README 第 5 行与 Target 第 14 至 17 行对应 McNulty 和 Weigert 所求的 d₂ 组 ℂ^{d₁} 的基。 https://arxiv.org/pdf/2410.23997v2#page=42",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d₁ = 1 时只有一组。第一列的一维单位向量彼此内积非零，故同一组的第二列满足正交归一性。d₂ = 1 时各组为单项。",
+      "clause": "second-factor-partition",
+      "conclusion": "每组 d₂ 根正交归一向量构成 ℂ^{d₂} 的基。反向枚举第二列划分的 d₁ 个组及各组 d₂ 个标签，得到满足目标的 G。",
+      "definitions": "组 g 是 G 对 {g} × Fin d₂ 的像。双射性给出 d₁ 个互不相交且覆盖 I 的组，每组 d₂ 项。",
+      "dependencies": "使用有限双射、局部坐标内积及满维正交归一列的张成性质。",
+      "hypotheses": "组内条件读取第二列 b，按照 §6.7 的因子定义在 d₂ 维空间计算内积。",
+      "nonvacuity": "标准乘积基中取 G(g,i) = (g,i)，固定 g 后第二列恰遍历标准基。",
+      "quantifiers": "对同一个合格输入存在第二套分组 G。对每个 g ∈ Fin d₁ 和该组所有 i,j ∈ Fin d₂ 检验 Gram 等式。",
+      "scope_and_credit": "冻结 README 第 5 行与 Target 第 18 至 21 行对应 McNulty 和 Weigert 所求的 d₁ 组 ℂ^{d₂} 的基。 https://arxiv.org/pdf/2410.23997v2#page=42",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "标准 2×3 乘积基中第一列的每个标准向量出现三次，第二列的每个标准向量出现两次，分别对应两套划分的组数。",
+      "clause": "indexed-occurrences",
+      "conclusion": "相同单位向量若落在同一组的两个不同槽位，内积会既为一又为零，因此只能分在不同组。两套划分各自保留全部出现次数。",
+      "definitions": "向量的每次出现由原标签 u 标识。即使 a(u) = a(v) 或 b(u) = b(v)，不同标签也各占一个槽位。",
+      "dependencies": "Lean 的 ≃ 提供正逆映射。组内同槽与异槽的 Gram 值分别为一和零。",
+      "hypotheses": "双射单射性保证标签只用一次，满射性保证标签全部使用。组内 Gram 等式约束相应列的向量。",
+      "nonvacuity": "固定第一坐标 p，三个 (p,q) 给出第一列的同向量。按 q 分组时三项分别进入不同组。",
+      "quantifiers": "每套分组都要求其整个组槽集合与 I 双射。",
+      "scope_and_credit": "冻结 README 第 13 行和 Target 第 14 至 21 行均保留原文两列各 d 个带指标向量的分组要求。 https://arxiv.org/pdf/2410.23997v2#page=42",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "2×3 中第一套有三组、每组两项，第二套有两组、每组三项。",
+      "clause": "independent-partitions",
+      "conclusion": "证明正面命题需要两套见证。按经典逻辑，否证可给出一份合格输入并排除任一侧的全部划分。原文的 respectively 将两个输出各自对应到相应的局部列表。",
+      "definitions": "P 只以 F 读取 a 的组内内积，Q 只以 G 读取 b 的组内内积。合取要求这两个命题同时成立。",
+      "dependencies": "使用两条独立存在量词及其合取，划分各由一份有限双射读出。",
+      "hypotheses": "两套划分共享原指标集和同一份合格输入，各自有相应的组数及组大小。",
+      "nonvacuity": "标准网格中 F 的组固定第二坐标，G 的组固定第一坐标，两套分组各自遍历原网格。",
+      "quantifiers": "结论具有 (∃ F, P(F)) ∧ (∃ G, Q(G)) 的形状。两个见证均可随维数、a 和 b 变化。",
+      "scope_and_credit": "冻结 README 第 13 行和 Target 第 14 至 21 行保留原文的两个局部输出。 https://arxiv.org/pdf/2410.23997v2#page=42",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4c7b0bafea7525b96cfad5c5d408c2f3facd3a18b38196cf35aad5625926871e",
+  "repository": "lean4human/L4H-20261214-231632-249C-PartitionLocalFactorsOfBipartiteProductBases",
+  "reviewer_operation": "site-review-OUoqCmPAmOXK3Lf8LtqPGfcm_RarZWZUVP57xCH_fZU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-231632-249C-PartitionLocalFactorsOfBipartiteProductBases 对应管理登记对象 6b2078d02b3d673d0889249c。管理登记与审查回执均为 HTTP 200，审查回执正文等于 review-context.json，并指出修订 1、状态 awaiting_review 和冻结提交 5e131c412c512708a5d2205c96f03462a6019fc7。README 第 1、5、9、13 行的英文标题、题面、来源和假设与登记逐字相符。实施请求的双语题文及中文假设与登记相符。登记和实施请求的 leanStatement、实施件与冻结 Target.lean 逐字节相等，含末尾换行。重算 Target SHA-256 为 642cc95f2288c01b6e4bee26b452bc90fee9ab4a6532652ee81c9edf2a2e3c26，与冻结摘要相同。README SHA-256 为 9746245172a01ae7f08adbd8453c40b4c6803a757e360b1054d2d8705d560267。 https://github.com/lean4human/L4H-20261214-231632-249C-PartitionLocalFactorsOfBipartiteProductBases/blob/5e131c412c512708a5d2205c96f03462a6019fc7/README.md https://github.com/lean4human/L4H-20261214-231632-249C-PartitionLocalFactorsOfBipartiteProductBases/blob/5e131c412c512708a5d2205c96f03462a6019fc7/lean/targets/proposition/Target.lean\n\n固定 PDF 首页的标题为 Mutually Unbiased Bases in Composite Dimensions – A Review，署名 Daniel McNulty 和 Stefan Weigert。引用版本为 arXiv:2410.23997v2，日期为 2026 年 3 月 26 日。PDF 的 SHA-256 为 a655fecb11ebf5be1293ae6cf264942ad060acf252b7ca79c6ef95971e1df620，与来源身份记录一致。重新按布局提取的全文与随附 paper.txt 逐字节相等，文本 SHA-256 为 afad2e89ea40f55cf6556d0985f66c39f05e273e92e356acf4eefcd5ffc17daa。第 42 页紧邻猜想的段落把乘积基的正交结构列为开放问题。同页 Conjecture 6.1 取 d = d₁d₂ 和一组正交归一乘积基，要求第一列分成 d₂ 组标为 d₁ 维的基，第二列分成 d₁ 组标为 d₂ 维的基。按印本转写的原句为 “Conjecture 6.1. If $\\mathcal B=\\{|v^1,v^2\\rangle\\}_{v=0}^{d-1}$ is an orthonormal product basis of the space $\\mathbb C^d$, with $d=d_1d_2$, then the $d$ vectors $\\{|v^1\\rangle\\in\\mathbb C^{d_1}\\}_{v=0}^{d-1}$ and the $d$ vectors $\\{|v^2\\rangle\\in\\mathbb C^{d_1}\\}_{v=0}^{d-1}$ can be grouped into $d_2$ orthonormal bases $\\mathcal B_j^{(d_1)}$, $j=1\\ldots d_2$, and $d_1$ orthonormal bases $\\mathcal B_k^{(d_2)}$, $k=1\\ldots d_1$, respectively.” 两条因子归属都写作 ℂ^{d₁}。按同页第 r 因子的定义、第 43 页的双部张量分解和第 56 页式 (7.20)，第二列应属 ℂ^{d₂}。冻结题面披露了此校读，并保留两列各 d 项及两套划分。 https://arxiv.org/pdf/2410.23997v2#page=1 https://arxiv.org/pdf/2410.23997v2#page=42 https://arxiv.org/pdf/2410.23997v2#page=43 https://arxiv.org/pdf/2410.23997v2#page=56\n\n登记的 original-conjecture、open-as-of 和 targetRegistration 将猜想归于两位综述作者，将开放状态定位到第 42 页和该版本日期。第 56 页将 2×3 的单个乘积基分类指向文献 [283]。第 91 页确认 [283] 为两位作者于 2012 年发表在 Journal of Physics A 第 45 卷的 135307 号文章，范围是量子比特与三能级系统。实施件给出命题定义 wishpool_target_prop。Trureturing 档案的 Git blob d78c6f6bd85a4a1b108d1af2e9d2b2c62d89a74c 已重算核对。档案所载完备情境层析预设投影族的重叠恒等式，碰撞和公式预设射影二设计，两者分别给出层析和纯度结论。随附来源及实施件未提供覆盖一般双部维数的解答声明或反例。 https://arxiv.org/pdf/2410.23997v2#page=42 https://arxiv.org/pdf/2410.23997v2#page=56 https://arxiv.org/pdf/2410.23997v2#page=91 https://doi.org/10.1088/1751-8113/45/13/135307 https://github.com/the-omega-institute/trureturing/blob/d1f19d91799a70de9ae97b2476a2b1c202010dad/Problems/mub-six-fourth-basis.md\n\n实际接受格式由指定的 remark3Item2 的 request.json、response.json、after.json 和 disclosure.json 核对。回执为 HTTP 200，读回状态为 submitted 且修订从 1 变为 2，来源提交及目标摘要相同，披露的 outcome 为 accepted。剔除 agentDisclosure 后将请求按键排序并紧凑序列化为 UTF-8，其 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2。同法处理响应正文的摘要为 dec5b2abdeb65c70046d6bc5bbb15531437e4fa7ab63fdcf82549fd71c0040a6。两值均与披露相同。此证据使用相同的冻结坐标、proposal.review_scope、双语纯文字 reading、逐字配对 clauses，以及 audit 的 supported、source_completeness_argument 和逐条 matches 论证。",
+  "source_digest": "9746245172a01ae7f08adbd8453c40b4c6803a757e360b1054d2d8705d560267",
+  "target_id": "proposition"
+}
