@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "642cc95f2288c01b6e4bee26b452bc90fee9ab4a6532652ee81c9edf2a2e3c26",
-      "source": {
-        "revision": "5e131c412c512708a5d2205c96f03462a6019fc7",
-        "path": "README.md",
-        "sha256": "9746245172a01ae7f08adbd8453c40b4c6803a757e360b1054d2d8705d560267",
-        "authors": [
-          "Daniel McNulty",
-          "Stefan Weigert"
-        ],
-        "locator": "Conjecture Six dot One in subsection Six dot Seven, page forty-two. The cited version is arXiv version two of the McNulty and Weigert review.",
-        "prior_credit": "Daniel McNulty and Stefan Weigert state the general conjecture in the review. Their earlier work classifies the product bases in the qubit and qutrit case."
-      },
       "reading": {
         "en": {
           "statement": "Prove or disprove the following conjecture. For every pair of positive integers $d_1,d_2$, let $(a_v\\otimes b_v)_{v=1}^{d_1d_2}$ be an orthonormal product basis of $\\mathbb{C}^{d_1}\\otimes\\mathbb{C}^{d_2}$. There is a partition of the indices into $d_2$ groups such that the first factors $(a_v)$ in each group form an orthonormal basis of $\\mathbb{C}^{d_1}$. There is also a partition of the indices into $d_1$ groups such that the second factors $(b_v)$ in each group form an orthonormal basis of $\\mathbb{C}^{d_2}$.",
@@ -36,7 +23,44 @@
           "title": "双部正交归一乘积基的局部因子分组",
           "value": "该猜想问一个完整乘积基的每列局部因子能否总是划分为相应子系统的正交归一基。若猜想成立，在综述引理六点一适用的双部情形中，就能由此得到该引理所要求的局部正交向量组。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "一维因子上的任意两个单位向量内积非零，因而另一因子全列正交归一，一维列按出现项组成单项组。2×3 检验因子维数和组数的区别，标准网格检验相同向量在多个标签处出现。",
+        "correspondence": {
+          "conclusion": "第一列出现项划为 d₂ 组，每组 d₁ 项构成第一空间的正交归一基。第二列出现项划为 d₁ 组，每组 d₂ 项构成第二空间的正交归一基。两个见证独立取值。",
+          "correspondence": "Target 第 4 至 13 行以共轭坐标和、单位自内积和张量 Gram 等式实现输入。第 14 至 21 行用两份从组号和组内槽位到原指标集的双射实现输出。满维的各组正交归一列张成相应空间。 https://github.com/lean4human/L4H-20261214-231632-249C-PartitionLocalFactorsOfBipartiteProductBases/blob/5e131c412c512708a5d2205c96f03462a6019fc7/README.md https://github.com/lean4human/L4H-20261214-231632-249C-PartitionLocalFactorsOfBipartiteProductBases/blob/5e131c412c512708a5d2205c96f03462a6019fc7/lean/targets/proposition/Target.lean",
+          "definitions": "第 42 页先定义第 r 个因子属于 ℂ^{dᵣ}。原句也把第二因子的归属写为 ℂ^{d₁}，而其第二项输出为 d₂ 维基。第 43 页给出双部的张量分解，第 56 页式 (7.20) 用 ℂ² ⊗ ℂ³ 举例。冻结 README 第 13 行记录此校读。 https://arxiv.org/pdf/2410.23997v2#page=42 https://arxiv.org/pdf/2410.23997v2#page=43 https://arxiv.org/pdf/2410.23997v2#page=56",
+          "hypotheses": "d₁、d₂ 为任意正整数。两列分别为对应复坐标空间的单位向量。共享指标集有 d₁d₂ 项，其张量 Gram 矩阵为单位阵，从而给出完整的正交归一乘积基。",
+          "reviewer": "site-review-OUoqCmPAmOXK3Lf8LtqPGfcm_RarZWZUVP57xCH_fZU",
+          "scope": "审查修订 1 的冻结命题和出处。该猜想针对任意单一乘积基。若猜想成立，它为 Lemma 6.1 适用的双部情形提供所需局部正交组。该引理也使用因子维数条件、d₁+1 组互无偏乘积基及共同无偏向量。§7.4 引用的 2012 年分类覆盖量子比特与三能级系统。 https://arxiv.org/pdf/2410.23997v2#page=42 https://arxiv.org/pdf/2410.23997v2#page=56 https://doi.org/10.1088/1751-8113/45/13/135307",
+          "source_statement": "Daniel McNulty 与 Stefan Weigert 在综述 arXiv:2410.23997v2 的 §6.7 第 42 页提出 Conjecture 6.1。任取一组双部正交归一乘积基，分别把两列局部向量分成对应子系统的正交归一基。印刷页与 PDF 页均为 42。 https://arxiv.org/pdf/2410.23997v2#page=42"
+        },
+        "dependencies": "Target 导入 Mathlib，使用自然数、复共轭与乘积、Fin、Finset.univ.sum 和 Equiv。语义对应使用纯张量内积公式、有限标签基数及满维正交归一列的张成性质。",
+        "domains": "所有正整数维数有序对。局部坐标为复数，原标签为 Fin d₁ × Fin d₂，两套输出分别以组号和组内槽位编址。",
+        "evidence": {
+          "audit_sha256": "b3fdd565869eddbd70bd647fffcd6b34a299af7f876316dbe9ff7a64121e792f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4c7b0bafea7525b96cfad5c5d408c2f3facd3a18b38196cf35aad5625926871e"
+        },
+        "nonvacuity": "对任意正维有序对取标准基 e、f，令 a(p,q) = eₚ、b(p,q) = f_q。输入正交归一，第一套按 q 分组，第二套按 p 分组。",
+        "preparer": "site-publication-5e131c412c512708a5d2205c96f03462a6019fc7",
+        "reviewer": "site-review-OUoqCmPAmOXK3Lf8LtqPGfcm_RarZWZUVP57xCH_fZU",
+        "source_sha256": "9746245172a01ae7f08adbd8453c40b4c6803a757e360b1054d2d8705d560267",
+        "target_digest": "642cc95f2288c01b6e4bee26b452bc90fee9ab4a6532652ee81c9edf2a2e3c26"
+      },
+      "source": {
+        "authors": [
+          "Daniel McNulty",
+          "Stefan Weigert"
+        ],
+        "locator": "Conjecture Six dot One in subsection Six dot Seven, page forty-two. The cited version is arXiv version two of the McNulty and Weigert review.",
+        "path": "README.md",
+        "prior_credit": "Daniel McNulty and Stefan Weigert state the general conjecture in the review. Their earlier work classifies the product bases in the qubit and qutrit case.",
+        "revision": "5e131c412c512708a5d2205c96f03462a6019fc7",
+        "sha256": "9746245172a01ae7f08adbd8453c40b4c6803a757e360b1054d2d8705d560267"
+      },
+      "state": "ready",
+      "target_digest": "642cc95f2288c01b6e4bee26b452bc90fee9ab4a6532652ee81c9edf2a2e3c26"
     }
   }
 }
